@@ -1,0 +1,10 @@
+<svg width="200" height="200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background Circle -->
+  <circle cx="100" cy="100" r="90" fill="#FF6B35"/>
+
+  <!-- Heart Shape (healthcare symbol) -->
+  <path d="M100 150 C 80 130, 60 120, 60 100 C 60 85, 70 75, 85 75 C 92 75, 98 78, 100 83 C 102 78, 108 75, 115 75 C 130 75, 140 85, 140 100 C 140 120, 120 130, 100 150 Z" fill="white"/>
+
+  <!-- Green leaf accent -->
+  <ellipse cx="100" cy="70" rx="15" ry="25" fill="#7CB342" transform="rotate(-30 100 70)"/>
+</svg>
