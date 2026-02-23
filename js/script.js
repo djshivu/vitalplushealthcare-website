@@ -96,14 +96,22 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 
 // Add fade-in animation to elements when they come into view
 const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
+    threshold: 0.15,
+    rootMargin: '0px 0px -80px 0px'
 };
 
 const observer = new IntersectionObserver(function(entries) {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
-            entry.target.classList.add('fade-in');
+            entry.target.style.opacity = '0';
+            entry.target.style.transform = 'translateY(30px)';
+
+            setTimeout(() => {
+                entry.target.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }, 100);
+
             observer.unobserve(entry.target);
         }
     });
@@ -111,9 +119,13 @@ const observer = new IntersectionObserver(function(entries) {
 
 // Observe all product cards and feature cards
 document.addEventListener('DOMContentLoaded', function() {
-    const animatedElements = document.querySelectorAll('.product-card, .feature-card, .value-card');
-    animatedElements.forEach(element => {
-        observer.observe(element);
+    const animatedElements = document.querySelectorAll('.product-card, .feature-card, .value-card, .contact-info, .contact-form');
+    animatedElements.forEach((element, index) => {
+        element.style.opacity = '0';
+        element.style.transform = 'translateY(30px)';
+        setTimeout(() => {
+            observer.observe(element);
+        }, index * 50);
     });
 });
 
@@ -152,10 +164,30 @@ if (contactForm) {
 }
 
 // Back to Top Button (Optional Enhancement)
+const backToTop = document.getElementById('backToTop');
+
 window.addEventListener('scroll', function() {
     if (window.pageYOffset > 300) {
         document.body.classList.add('scrolled');
+        if (backToTop) {
+            backToTop.classList.add('show');
+        }
     } else {
         document.body.classList.remove('scrolled');
+        if (backToTop) {
+            backToTop.classList.remove('show');
+        }
     }
 });
+
+// Back to Top Click Handler
+if (backToTop) {
+    backToTop.addEventListener('click', function() {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+}
+
+
